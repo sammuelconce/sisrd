@@ -85,6 +85,8 @@ th{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
 #gList{width:240px;flex:none}
 #gList button{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:9px 11px;margin-bottom:6px}
 #gList button.on{border-color:var(--p);background:var(--pl);font-weight:600}
+#gList button.btn:not(.sec){background:var(--p);color:#fff;border-color:var(--p);text-align:center}
+#gList button.btn.sec{text-align:center}
 #gList button.hid{opacity:.5}
 #gBody{flex:1;min-width:0}
 .gc{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px 22px}
@@ -94,6 +96,7 @@ th{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
 .gc .au{font-size:12px;color:var(--mu);margin-bottom:12px}
 .gc iframe{width:100%;height:70vh;border:1px solid var(--bd);border-radius:8px}
 .gc .cx{background:var(--pl);border-radius:8px;padding:10px 12px;margin:10px 0}
+.gc h3{font-size:16px;margin:18px 0 6px;color:var(--p)}
 /* tutorial */
 #tutBox{width:min(520px,100%)}
 #tutBox .sl{min-height:170px}
@@ -401,29 +404,108 @@ async function hostCall(method,args){
 
 /* ---------- Guia ---------- */
 const BASE = [
- ['b:inicio','Primeiros passos',`<p>O SisRD organiza as receitas digitais da sua empresa. Em um lugar só você abre os sites de receita, confere tudo e fecha a dispensação com um PDF único, que fica guardado aqui dentro.</p>
-  <ol><li>Entre com o nome da <b>empresa</b>, o seu <b>usuário</b> e a sua <b>senha</b>.</li><li>No primeiro acesso você cria a sua própria senha.</li><li>Abra a aba <b>Dispensar</b> e siga as etapas.</li></ol>
-  <p class="cx">Quem cria as empresas e os usuários é o administrador. Se não conseguir entrar, fale com ele.</p>`],
- ['b:dispensar','Como dispensar',`<ol><li>Na aba Dispensar, escolha se a dispensação é <b>com SNCR</b> ou <b>sem SNCR</b>.</li><li>Abra o site da receita (Memed, CFM e outros que o administrador cadastrou) e use <b>Ctrl+P</b> ou o botão <b>Capturar página</b>. Quando você clica em <b>visualizar</b>, <b>baixar</b> ou <b>imprimir</b> dentro do site, o SisRD recolhe o documento sozinho: nada abre em outra aba nem vai para a pasta de downloads. A tela aparece para você conferir. Ou então, se o site tem o botão de <b>baixar o PDF</b>, é só baixar por ele: o arquivo vem direto para o SisRD, sem ir para o seu computador, e também aparece para você conferir.</li><li>Se estiver certo, clique em <b>Guardar</b>. Se não, <b>Descartar</b> e capture de novo.</li><li>Faça o mesmo com a validação e, nas dispensações com SNCR, com a dispensação no SNCR.</li><li>Clique em <b>Finalizar dispensação</b>, informe o comprador, o <b>tipo da receita</b>, o consultor e o <b>número do SNCR</b>.</li></ol>
-  <p class="cx">Quem tem o perfil <b>Consultor</b> faz só a Receita e a Validação e clica em <b>Enviar sem SNCR</b>, informando o próprio número e o nome do comprador. A dispensação vai para <b>SNCR pendentes</b>, e quem dispensa conclui o SNCR e digita o número dele.</p>
-  <p>O PDF final sai sempre na ordem <b>Receita, Validação e Dispensação</b>. Nada fica solto no seu computador.</p>`],
- ['b:tipos','Tipos de receita',`<p>Ao finalizar, escolha o tipo da receita:</p><ul><li><b>Branca</b></li><li><b>Azul</b></li><li><b>Amarela</b></li><li><b>Antimicrobiano</b></li></ul><p>O tipo aparece no relatório, na impressão e nos arquivos exportados.</p>`],
- ['b:pendente','SNCR pendente',`<p>Se não der para fazer o SNCR na hora, use <b>Deixar SNCR pendente</b>. A dispensação é salva só com Receita e Validação e fica na aba <b>SNCR pendentes</b>, com aviso em vermelho para ninguém esquecer.</p><p>Quando o SNCR for feito, abra a pendência, capture a tela e use <b>Concluir SNCR</b>. O PDF é refeito na ordem certa.</p>`],
- ['b:relatorios','Relatórios e arquivos',`<p>Em <b>Relatórios</b> aparecem o número do SNCR, o consultor, o número do consultor e o usuário dispensador. Você filtra por período, separa <b>Com SNCR</b> e <b>Sem SNCR</b>, imprime com número de página e exporta para Excel ou CSV. Em <b>Arquivos</b> ficam todos os PDFs, que você abre dentro do sistema e baixa quando quiser, individualmente ou por dia em .zip.</p>`],
- ['b:extensao','Extensão do navegador',`<p>Para os sites de receita abrirem dentro do SisRD, cada computador precisa da extensão uma vez. Ao abrir o Dispensar, o sistema mostra o passo a passo da instalação. Depois, clique no ícone da extensão e em <b>Liberar este endereço</b>.</p><p>Funciona no Chrome e no Edge.</p><p class="cx">Quando o SisRD avisar que a extensão está desatualizada, baixe de novo, extraia por cima da pasta antiga e clique em <b>Recarregar</b> (o ícone de seta) na extensão, em chrome://extensions.</p>`]
+ ['b:inicio','Primeiros passos',`<p>O SisRD é o sistema de receitas digitais da sua empresa. Nele você abre os sites de receita, confere a receita e a validação, faz a dispensação no SNCR e guarda tudo em um PDF único, que fica salvo no próprio sistema. Nada fica solto no computador.</p>
+  <h3>Como entrar</h3>
+  <ol><li>Em <b>Empresa</b>, escolha a sua loja na lista.</li><li>Em <b>Usuário</b>, escolha o seu nome. A lista mostra só as pessoas cadastradas naquela empresa.</li><li>Digite a sua <b>senha</b> e clique em <b>Entrar</b>.</li></ol>
+  <p>O sistema lembra a última empresa e o último usuário usados naquele computador, então nas próximas vezes basta digitar a senha.</p>
+  <h3>Primeiro acesso</h3>
+  <p>Na primeira vez, use a senha provisória que o administrador passou. O sistema pede para você criar uma senha só sua, com pelo menos 4 caracteres. A partir daí a senha provisória deixa de valer.</p>
+  <h3>O menu</h3>
+  <ul><li><b>Dispensação</b>: onde o trabalho acontece.</li><li><b>SNCR pendentes</b>: receitas que já têm Receita e Validação e esperam a dispensação no SNCR.</li><li><b>Relatórios</b>: lista, impressão e exportação das dispensações.</li><li><b>Arquivos</b>: todos os PDFs guardados, separados por dia.</li><li><b>Guia</b>: estas explicações.</li></ul>
+  <p>O botão <b>☰ Menu</b>, no alto, esconde e mostra o menu para sobrar mais espaço na tela. Embaixo do menu aparecem o seu nome, a empresa e o seu perfil.</p>
+  <p class="cx">Quem cria as empresas, os usuários e os perfis é o administrador. Se o seu nome não aparecer na lista ou se você esqueceu a senha, fale com ele.</p>`],
+ ['b:perfis','Quem faz o quê',`<p>Cada usuário tem um perfil, definido pelo administrador. O perfil decide o que a pessoa faz no sistema.</p>
+  <h3>Consultor</h3>
+  <p>É quem atende o cliente no balcão. O consultor:</p>
+  <ul><li>abre o site da receita e captura a <b>Receita</b>;</li><li>faz a <b>Validação</b> e captura também;</li><li>clica em <b>Enviar sem SNCR</b>, informando o nome do comprador, o tipo da receita e o <b>número dele de consultor</b>.</li></ul>
+  <p>O consultor não faz a dispensação no SNCR. A receita dele vai para <b>SNCR pendentes</b>, onde quem dispensa termina o trabalho. O nome do consultor entra sozinho no relatório, porque ele está logado.</p>
+  <h3>Auxiliar e Farmacêutico</h3>
+  <p>Fazem todas as etapas: Receita, Validação e <b>Dispensação no SNCR</b>. Também concluem as receitas que os consultores deixaram pendentes. Ao terminar o SNCR, digitam o <b>número do SNCR</b>. No relatório, quem fez essa etapa aparece como <b>Usuário dispensador</b>.</p>
+  <h3>Administrador</h3>
+  <p>Cuida do sistema: cria empresas e usuários, define os perfis, cadastra os sites de receita, troca senhas, vê os registros e pode corrigir ou excluir dispensações. Também pode dispensar normalmente.</p>
+  <h3>Como uma receita passa de mão em mão</h3>
+  <ol><li>O <b>consultor</b> captura Receita e Validação e envia sem SNCR.</li><li>A receita aparece em <b>SNCR pendentes</b>, com aviso em vermelho.</li><li>O <b>auxiliar</b> ou o <b>farmacêutico</b> abre a pendência, faz a dispensação no SNCR, captura e digita o número do SNCR.</li><li>O PDF fica completo, na ordem Receita, Validação e Dispensação, e o relatório mostra o número do SNCR, o consultor, o número do consultor e o usuário dispensador.</li></ol>`],
+ ['b:consultor','Passo a passo do consultor',`<ol><li>Abra <b>Dispensação</b>. Para o consultor aparecem só os sites de Receita e de Validação.</li>
+  <li>Clique no site da receita (Memed, iClinic, Mevo e outros) e encontre a receita do cliente.</li>
+  <li>Guarde a receita de um destes jeitos: aperte <b>Ctrl+P</b>, clique em <b>Capturar página</b>, ou use o botão de <b>visualizar</b> ou <b>baixar</b> do próprio site. O sistema mostra a captura para você conferir.</li>
+  <li>Se estiver certa, deixe <b>Guardar como Receita</b> e clique em <b>Guardar</b>. Se não estiver, clique em <b>Descartar</b> e capture de novo.</li>
+  <li>Faça a validação no site de validação e guarde como <b>Validação</b>.</li>
+  <li>Quando as duas estiverem guardadas, clique em <b>ENVIAR SEM SNCR</b>.</li>
+  <li>Preencha o <b>nome completo do comprador</b>, o <b>tipo da receita</b> e o <b>seu número de consultor</b>. O número é obrigatório.</li>
+  <li>Clique em <b>Confirmar</b>. Aparece o número do protocolo, e a receita vai para <b>SNCR pendentes</b>.</li></ol>
+  <p class="cx">Em <b>SNCR pendentes</b> o consultor acompanha o que ainda falta, mas quem conclui o SNCR é o auxiliar ou o farmacêutico.</p>`],
+ ['b:dispensar','Passo a passo de quem dispensa',`<p>Este passo a passo é para o <b>Auxiliar</b> e o <b>Farmacêutico</b>.</p>
+  <h3>Dispensação completa</h3>
+  <ol><li>Abra <b>Dispensação</b>. No alto, escolha <b>Dispensar com SNCR</b> ou <b>Dispensar sem SNCR</b> (quando a receita não passa pelo SNCR).</li>
+  <li>Capture a <b>Receita</b> e a <b>Validação</b>, conferindo e guardando cada uma.</li>
+  <li>Nas dispensações com SNCR, abra o site do SNCR, faça a dispensação e capture a tela como <b>Dispensação</b>.</li>
+  <li>Clique em <b>FINALIZAR DISPENSAÇÃO</b>.</li>
+  <li>Preencha o <b>comprador</b>, o <b>tipo da receita</b> e, se um consultor atendeu o cliente, escolha o nome dele e o número. Digite o <b>número do SNCR</b>, que é obrigatório nas dispensações com SNCR.</li>
+  <li>Clique em <b>Confirmar</b>. O protocolo aparece na tela, e você fica registrado como usuário dispensador.</li></ol>
+  <h3>Deixar o SNCR para depois</h3>
+  <p>Se não der para fazer o SNCR na hora, use <b>Deixar SNCR pendente</b> depois de guardar Receita e Validação. A receita vai para <b>SNCR pendentes</b>.</p>
+  <h3>Concluir uma receita pendente</h3>
+  <ol><li>Abra <b>SNCR pendentes</b>. A lista mostra protocolo, comprador, consultor, número do consultor e há quanto tempo está pendente. As mais antigas ficam em vermelho.</li>
+  <li>Clique em <b>Concluir SNCR</b> na receita certa. O sistema já abre o site do SNCR.</li>
+  <li>Faça a dispensação no SNCR, capture e guarde como <b>Dispensação</b>.</li>
+  <li>Clique em <b>CONCLUIR SNCR</b>, digite o <b>número do SNCR</b> e confirme.</li></ol>
+  <p>O PDF é refeito sozinho na ordem certa: Receita, Validação e Dispensação.</p>`],
+ ['b:sncr','Número do SNCR',`<p>O número do SNCR tem sempre este formato:</p>
+  <p class="cx" style="font-size:18px;font-family:monospace">2610.6-52.005073065</p>
+  <p>São <b>4 números</b>, um ponto, <b>1 número</b>, um hífen, <b>2 números</b>, um ponto e o <b>restante</b>, que pode ter mais ou menos números.</p>
+  <ul><li>Digite <b>só os números</b>. O sistema coloca o ponto, o hífen e o outro ponto sozinho.</li><li>Se você copiar o número já com os pontos e colar, ele fica igual.</li><li>Se faltar algum número no começo, o sistema avisa e não deixa salvar.</li></ul>
+  <p>O número aparece no relatório na coluna <b>Num SNCR</b>. Se alguém digitar errado, o administrador corrige em Relatórios, no botão Editar.</p>`],
+ ['b:captura','Como o sistema recolhe os documentos',`<p>Tudo o que os sites de receita mostram fica dentro do SisRD. Você não precisa abrir outra aba nem procurar arquivo na pasta de downloads.</p>
+  <h3>Recolhido sozinho</h3>
+  <p>Quando você clica em <b>visualizar</b>, <b>baixar</b>, <b>abrir PDF</b> ou <b>imprimir</b> dentro de um site, o sistema pega o documento na hora e mostra a tela de conferência. Funciona com PDF e com imagem (a imagem vira PDF).</p>
+  <h3>Capturar a tela</h3>
+  <p>Quando o site não tem botão de baixar, aperte <b>Ctrl+P</b> ou clique em <b>Capturar página</b>. O sistema rola a página e junta tudo em um PDF.</p>
+  <h3>Documento aberto</h3>
+  <p>Se o site abrir uma página comum em vez de um documento, ela aparece aqui dentro, numa aba chamada <b>Documento aberto</b>. Capture com Ctrl+P. Para fechar, clique no <b>✕</b> ao lado.</p>
+  <h3>Conferir antes de guardar</h3>
+  <ul><li>Escolha a etapa: <b>Receita</b>, <b>Validação</b> ou <b>Dispensação</b>.</li><li><b>Guardar</b>: a captura fica salva na etapa escolhida.</li><li><b>Descartar</b>: apaga a captura para você fazer de novo.</li></ul>
+  <p>Na faixa de aviso aparecem os links <b>Imprimir</b> e <b>refazer</b> de cada etapa já guardada.</p>
+  <h3>Outros botões</h3>
+  <ul><li><b>⟳ Recarregar</b>: recarrega o site aberto.</li><li><b>⛶ Ampliar</b>: usa a tela toda para o site.</li><li><b>Abrir em janela</b>: abre o site fora do sistema, só para quando ele não funcionar aqui dentro.</li><li><b>Anexar PDF</b>: escolhe um PDF do computador quando nada mais funcionar.</li></ul>`],
+ ['b:tipos','Tipos de receita',`<p>Ao finalizar ou enviar, escolha o tipo da receita:</p><ul><li><b>Branca</b></li><li><b>Azul</b></li><li><b>Amarela</b></li><li><b>Antimicrobiano</b></li></ul><p>O tipo aparece no relatório, na impressão e nos arquivos exportados.</p>`],
+ ['b:relatorios','Relatórios e arquivos',`<h3>Relatórios</h3>
+  <p>Escolha o período (ou use <b>Hoje</b>, <b>Mês</b>, <b>Ano</b> e <b>Tudo</b>) e, se quiser, filtre por com SNCR ou sem SNCR. A lista mostra:</p>
+  <ul><li>protocolo, data, hora, comprador e tipo;</li><li><b>Num SNCR</b> (ou "pendente", se o SNCR ainda não foi feito);</li><li><b>Consultor</b> e <b>Num Consultor</b>;</li><li><b>Usuário dispensador</b>, que é quem fez a dispensação no SNCR.</li></ul>
+  <p><b>Imprimir relatório</b> gera o PDF com a logo, o período, quem extraiu e o número das páginas. <b>Exportar Excel</b> e <b>CSV</b> levam as mesmas colunas. <b>Baixar PDFs (.zip)</b> junta todos os PDFs do período.</p>
+  <h3>Arquivos</h3>
+  <p>Todos os PDFs separados por dia. Você vê, baixa um por um ou baixa o dia inteiro em .zip.</p>`],
+ ['b:extensao','Extensão do navegador',`<p>Para os sites de receita abrirem dentro do SisRD e os documentos serem recolhidos sozinhos, cada computador precisa da extensão <b>Validação de Receita</b>. Funciona no Chrome e no Edge.</p>
+  <h3>Instalar (uma vez por computador)</h3>
+  <ol><li>Ao abrir a Dispensação, o sistema mostra o botão para <b>baixar a extensão</b>. O arquivo é um .zip.</li><li>Extraia o .zip numa pasta que não vai ser apagada.</li><li>Abra <b>chrome://extensions</b> (no Edge, edge://extensions) e ligue o <b>Modo do desenvolvedor</b>.</li><li>Clique em <b>Carregar sem compactação</b> e escolha a pasta extraída.</li><li>Volte ao SisRD, clique no ícone da extensão e em <b>Liberar este endereço</b>.</li></ol>
+  <h3>Atualizar</h3>
+  <p>Quando o sistema avisar que a extensão está desatualizada, baixe de novo, extraia <b>por cima da pasta antiga</b> e clique em <b>Recarregar</b> (a seta) na extensão, em chrome://extensions.</p>
+  <p class="cx">Se o endereço do SisRD mudar, libere o endereço novo no ícone da extensão.</p>`],
+ ['b:admin','Administração',`<p>Esta parte é só para o administrador.</p>
+  <h3>Empresas</h3>
+  <p>Crie uma empresa para cada loja. Cada empresa tem os próprios usuários, sites, dispensações e PDFs, separados das outras. No alto da tela, em <b>Empresa em uso</b>, você escolhe em qual empresa está trabalhando.</p>
+  <h3>Usuários e perfis</h3>
+  <ol><li>Em <b>Usuários</b>, digite o nome, confira a senha provisória e escolha o <b>perfil</b>: Consultor, Auxiliar ou Farmacêutico.</li><li>Passe a senha provisória para a pessoa. No primeiro acesso ela cria a própria senha.</li><li>Para mudar o perfil, escolha outro na lista ao lado do nome. Vale no próximo login da pessoa.</li></ol>
+  <p>Na tabela você também pode <b>ver a senha</b>, dar uma <b>nova senha</b> provisória, <b>desativar</b> ou <b>excluir</b> o usuário. As dispensações de um usuário excluído continuam guardadas.</p>
+  <h3>Sites do Dispensar</h3>
+  <p>Em <b>Sistema do Dispensar</b> ficam os sites pré-salvos (Memed, iClinic Rx, Mevo, Hapvida NotreDame, Receita Amigo, Dr. Mais, CFM, ITI e SNCR). Clique em <b>Adicionar</b> em cada um ou em <b>Adicionar todos os pré-salvos</b>. Confira a etapa de cada site: Receita, Validação ou Dispensação. Você também pode cadastrar outros sites, mudar a ordem e remover.</p>
+  <h3>Corrigir e excluir</h3>
+  <p>Em <b>Relatórios</b>, o administrador pode <b>editar</b> qualquer dispensação (número do SNCR, consultor, usuário dispensador, tipo, comprador e até trocar o PDF) ou <b>excluir</b>. O botão <b>Recomeçar protocolos</b> apaga um período inteiro, então exporte antes.</p>
+  <h3>Registros e senha</h3>
+  <p>Em <b>Registros</b> ficam os acessos e as ações de cada usuário. Em <b>Senha do admin</b>, troque a senha padrão logo no começo.</p>`]
 ];
 const TUT_PADRAO = [
  {t:'Olá, {nome}!',h:'<p>O SisRD cuida das receitas digitais da <b>{empresa}</b>, do início da dispensação ao PDF final.</p><p>Este site nasce da idealização e diagramação de <b>Sammuel Conce</b>, com o apoio de <b>Marize Lemes</b>.</p><p>Nas próximas telas você vê, em poucos passos, como tudo funciona. Se quiser rever depois, é só abrir a aba Guia.</p>'},
- {t:'Abra os sites de receita',h:'<p>Na aba Dispensar, os sites abrem dentro do próprio sistema. Use Ctrl+P ou o botão Capturar página para guardar a tela inteira. Se o site tiver o botão de baixar o PDF, pode baixar por ele: o arquivo já vai direto para o SisRD.</p>'},
- {t:'Confira e guarde',h:'<p>Toda captura aparece para conferência antes de ser guardada. Nada vai para a pasta de downloads do seu computador.</p>'},
- {t:'Finalize',h:'<p>Informe o comprador, o tipo da receita (branca, azul, amarela ou antimicrobiano), o consultor e o número do SNCR. Se você é consultor, envie sem SNCR com o seu número: quem dispensa conclui o SNCR depois. O PDF final fica guardado no sistema.</p>'}
+ {t:'Cada um no seu papel',h:'<p>O <b>consultor</b> captura a Receita e a Validação e envia sem SNCR, com o número dele.</p><p>O <b>auxiliar</b> e o <b>farmacêutico</b> fazem todas as etapas, incluindo a dispensação no SNCR, e digitam o número do SNCR.</p><p>O seu perfil aparece embaixo do menu, junto com o seu nome.</p>'},
+ {t:'Os sites abrem aqui dentro',h:'<p>Na aba Dispensação, os sites de receita abrem dentro do próprio sistema. Clicou em visualizar ou baixar? O SisRD pega o documento sozinho. Se o site não tiver esse botão, use Ctrl+P ou Capturar página.</p>'},
+ {t:'Confira e guarde',h:'<p>Toda captura aparece para conferência antes de ser guardada. Escolha a etapa certa e clique em Guardar. Nada vai para a pasta de downloads do seu computador.</p>'},
+ {t:'Finalize',h:'<p>Informe o comprador e o tipo da receita. O consultor informa o número dele. Quem dispensa digita o número do SNCR, só os números, que o sistema coloca os pontos e o hífen sozinho. O PDF final fica guardado no sistema.</p>'}
 ];
 let gSel = '', gCache = {};
 function listaGuias(){
   const sobre = {}; GUIAS.forEach(g=>sobre[g.id]=g);
   const base = BASE.map(b=>{ const o=sobre[b[0]]; return {id:b[0],t:(o&&o.t)||b[1],base:true,hid:!!(o&&o.hid),over:!!(o&&o.c),au:(o&&o.au)||'Sammuel Conce'}; });
   const extra = GUIAS.filter(g=>!/^b:/.test(g.id)).map(g=>({id:g.id,t:g.t,tipo:g.tipo,au:g.au||'Sammuel Conce'}));
-  return base.concat(extra).filter(g=>S.admin||!g.hid);
+  return base.concat(extra).filter(g=>S.admin||(!g.hid&&g.id!=='b:admin'));
 }
 async function conteudo(g){
   if(g.base){ if(g.over){ if(!gCache[g.id]){ const r=await call('guia_get',{id:g.id}); if(r.ok) gCache[g.id]=r.dado; } if(gCache[g.id]) return {tipo:'html',dado:gCache[g.id]}; } return {tipo:'html',dado:BASE.filter(b=>b[0]===g.id)[0][2]}; }
